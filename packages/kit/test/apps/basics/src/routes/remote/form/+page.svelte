@@ -55,6 +55,10 @@
 <p id="form-result-1">{task_one.result}</p>
 <p id="form-result-2">{task_two.result}</p>
 
+<!-- Test clear() and reset() methods on main instances -->
+<button id="clear-result-1" onclick={() => task_one.clear()}>Clear Task One Result</button>
+<button id="reset-form" onclick={() => task_one.reset()}>Reset Form Fields</button>
+
 <form {...resolve_deferreds}>
 	<button id="resolve-deferreds" type="submit">Resolve Deferreds</button>
 </form>
