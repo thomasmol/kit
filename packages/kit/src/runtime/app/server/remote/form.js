@@ -107,6 +107,20 @@ export function form(fn) {
 			get: () => 0
 		});
 
+		// Server-side clear method (no-op since result is managed client-side)
+		Object.defineProperty(instance, 'clear', {
+			value: () => {
+				// Server-side clear is a no-op
+			}
+		});
+
+		// Server-side reset method (no-op since form DOM is managed client-side)
+		Object.defineProperty(instance, 'reset', {
+			value: () => {
+				// Server-side reset is a no-op
+			}
+		});
+
 		if (key == undefined) {
 			Object.defineProperty(instance, 'for', {
 				/** @type {RemoteForm<any>['for']} */

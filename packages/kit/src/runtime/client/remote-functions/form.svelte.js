@@ -37,6 +37,9 @@ export function form(id) {
 		/** @type {number} */
 		let pending_count = $state(0);
 
+		/** @type {HTMLFormElement | null} */
+		let current_form = null;
+
 		/**
 		 * @param {FormData} data
 		 * @returns {Promise<any> & { updates: (...args: any[]) => any }}
@@ -133,6 +136,22 @@ export function form(id) {
 			return promise;
 		}
 
+		/**
+		 * Clear the form result (set to undefined)
+		 */
+		function clear() {
+			result = undefined;
+		}
+
+		/**
+		 * Reset the current form fields using its built-in reset() method
+		 */
+		function reset() {
+			if (current_form && current_form instanceof HTMLFormElement) {
+				current_form.reset();
+			}
+		}
+
 		/** @type {RemoteForm<T>} */
 		const instance = {};
 
@@ -174,6 +193,7 @@ export function form(id) {
 			/** @param {SubmitEvent} event */
 			return async (event) => {
 				const form = /** @type {HTMLFormElement} */ (event.target);
+				current_form = form;
 				const method = event.submitter?.hasAttribute('formmethod')
 					? /** @type {HTMLButtonElement | HTMLInputElement} */ (event.submitter).formMethod
 					: clone(form).method;
@@ -219,6 +239,8 @@ export function form(id) {
 				const target = /** @type {HTMLButtonElement} */ (event.target);
 				const form = target.form;
 				if (!form) return;
+
+				current_form = form;
 
 				// Prevent this from firing the form's submit event
 				event.stopPropagation();
@@ -275,6 +297,12 @@ export function form(id) {
 			},
 			pending: {
 				get: () => pending_count
+			},
+			clear: {
+				value: clear
+			},
+			reset: {
+				value: reset
 			},
 			enhance: {
 				/** @type {RemoteForm<any>['enhance']} */

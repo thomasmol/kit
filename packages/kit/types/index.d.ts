@@ -1567,11 +1567,15 @@ declare module '@sveltejs/kit' {
 		 * Create an instance of the form for the given key.
 		 * The key is stringified and used for deduplication to potentially reuse existing instances.
 		 * Useful when you have multiple forms that use the same remote form action, for example in a loop.
+		 * Each keyed instance tracks its own form element and state, allowing independent reset() and clear() operations.
 		 * ```svelte
 		 * {#each todos as todo}
 		 *	{@const todoForm = updateTodo.for(todo.id)}
 		 *	<form {...todoForm}>
 		 *		{#if todoForm.result?.invalid}<p>Invalid data</p>{/if}
+		 *		<button type="submit">Update</button>
+		 *		<button type="button" onclick={() => todoForm.clear()}>Clear</button>
+		 *		<button type="button" onclick={() => todoForm.reset()}>Reset</button>
 		 *		...
 		 *	</form>
 		 *	{/each}
@@ -1582,6 +1586,10 @@ declare module '@sveltejs/kit' {
 		get result(): Result | undefined;
 		/** The number of pending submissions */
 		get pending(): number;
+		/** Clear the form result (set to undefined) */
+		clear(): void;
+		/** Reset the current form fields using the HTML form's built-in reset() method */
+		reset(): void;
 		/** Spread this onto a `<button>` or `<input type="submit">` */
 		buttonProps: {
 			type: 'submit';
